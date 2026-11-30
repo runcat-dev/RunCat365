@@ -12,7 +12,7 @@
   <body class="privacy-policy">
     <div id="content"></div>
     <script type="module">
-      import { loadMarkdown } from "https://hacknock.github.io/lobsterjs/lobster.js";
+      import { loadMarkdown } from "https://cdn.jsdelivr.net/npm/@hacknock/lobster@0.6/dist/lobster.js";
       const language = new URLSearchParams(location.search).get("lang") === "ja" ? "ja" : "en";
       document.documentElement.lang = language;
       const source = language === "ja" ? "./privacy_policy.ja.md" : "./privacy_policy.md";
