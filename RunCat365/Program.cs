@@ -65,6 +65,7 @@ namespace RunCat365
         private readonly ContextMenuManager contextMenuManager;
         private readonly FormsTimer fetchTimer;
         private readonly FormsTimer animateTimer;
+        private readonly SystemThemeWatcher systemThemeWatcher;
         private Runner runner = Runner.Cat;
         private Theme manualTheme = Theme.System;
         private TemperatureUnit temperatureUnit = TemperatureUnit.System;
@@ -140,6 +141,14 @@ namespace RunCat365
             };
             fetchTimer.Tick += new EventHandler(FetchTick);
             fetchTimer.Start();
+
+            systemThemeWatcher = new SystemThemeWatcher(() => GetSystemTheme());
+            systemThemeWatcher.SystemThemeChanged += newSystemTheme =>
+            {
+                if (manualTheme == Theme.System) {
+                    contextMenuManager.SetIcons(newSystemTheme, manualTheme, runner);
+                }
+            };
 
             ShowBalloonTipIfNeeded();
         }
@@ -390,6 +399,8 @@ namespace RunCat365
                 animateTimer?.Dispose();
                 fetchTimer?.Stop();
                 fetchTimer?.Dispose();
+
+                systemThemeWatcher.Dispose();
 
                 cpuRepository?.Close();
                 gpuRepository?.Close();
