@@ -145,7 +145,8 @@ namespace RunCat365
             systemThemeWatcher = new SystemThemeWatcher(() => GetSystemTheme());
             systemThemeWatcher.SystemThemeChanged += newSystemTheme =>
             {
-                if (manualTheme == Theme.System) {
+                if (manualTheme == Theme.System)
+                {
                     contextMenuManager.SetIcons(newSystemTheme, manualTheme, runner);
                 }
             };

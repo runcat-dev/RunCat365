@@ -14,26 +14,33 @@
 
 using System.Runtime.InteropServices;
 
-namespace RunCat365 {
-    internal sealed class SystemThemeWatcher : NativeWindow, IDisposable {
+namespace RunCat365
+{
+    internal sealed class SystemThemeWatcher : NativeWindow, IDisposable
+    {
         private const int WM_SETTINGCHANGE = 0x001A;
         private Theme _lastSystemTheme;
         private readonly Func<Theme> GetSystemTheme;
 
         internal event Action<Theme>? SystemThemeChanged;
 
-        internal SystemThemeWatcher(Func<Theme> getSystemTheme) {
+        internal SystemThemeWatcher(Func<Theme> getSystemTheme)
+        {
             GetSystemTheme = getSystemTheme;
             _lastSystemTheme = GetSystemTheme();
             CreateHandle(new CreateParams());
         }
 
-        protected override void WndProc(ref Message m) {
-            if (m.Msg == WM_SETTINGCHANGE && m.LParam != IntPtr.Zero) {
+        protected override void WndProc(ref Message m)
+        {
+            if (m.Msg == WM_SETTINGCHANGE && m.LParam != IntPtr.Zero)
+            {
                 var setting = Marshal.PtrToStringUni(m.LParam);
-                if (setting == "ImmersiveColorSet") {
+                if (setting == "ImmersiveColorSet")
+                {
                     var currentTheme = GetSystemTheme();
-                    if (currentTheme != _lastSystemTheme) {
+                    if (currentTheme != _lastSystemTheme)
+                    {
                         _lastSystemTheme = currentTheme;
                         SystemThemeChanged?.Invoke(currentTheme);
                     }
@@ -43,7 +50,8 @@ namespace RunCat365 {
             base.WndProc(ref m);
         }
 
-        public void Dispose() {
+        public void Dispose()
+        {
             DestroyHandle();
         }
     }
