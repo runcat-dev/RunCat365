@@ -6,5 +6,5 @@ contact_links:
     about: "Please check the list of existing issues before opening a new one to avoid duplicates."
 
   - name: "Read the contribution guidelines (CONTRIBUTING.md)"
-    url: "https://github.com/TU-USUARIO/TU-REPO/blob/main/CONTRIBUTING.md"
+    url: "https://github.com/runcat-dev/RunCat365/blob/main/CONTRIBUTING.md"
     about: "Check the minimum requirements before submitting."
