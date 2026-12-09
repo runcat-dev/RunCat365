@@ -1,22 +1,24 @@
-name: Check Duplicate Issues and PRs
+name: Check Duplicate Issues
 
 on:
   issues:
     types: [opened]
 
 permissions:
+  contents: read
   issues: write
-  pull-requests: read
 
 jobs:
   check-duplicates:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/scripts
 
       - name: Search and notify duplicates
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const script = require('./.github/scripts/check-duplicates.cjs');
