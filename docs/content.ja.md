@@ -87,8 +87,12 @@ RunCat 365 は 7 つの言語に対応しています。英語、日本語、中
 [GitHub リポジトリ](https://github.com/runcat-dev/RunCat365)でテンプレートに従って Issue を作成してください。開発者同士の議論には、[RunCat Developers コミュニティ](https://runcat-dev.github.io)をご利用ください。
 :::
 
+:::details セキュリティ脆弱性はどこで報告すればいい？
+セキュリティ脆弱性は公開 Issue に投稿しないでください。[セキュリティポリシー](https://github.com/runcat-dev/RunCat365/security/policy)を確認のうえ、[GitHub Security Advisories](https://github.com/runcat-dev/RunCat365/security/advisories/new) から英語で非公開に報告してください。
+:::
+
 :::footer
-[プライバシーポリシー](./privacy_policy.html?lang=ja) · [GitHub](https://github.com/runcat-dev/RunCat365) · [RunCat Developers](https://runcat-dev.github.io)
+[プライバシーポリシー](./privacy_policy.html?lang=ja) · [セキュリティポリシー](https://github.com/runcat-dev/RunCat365/security/policy) · [GitHub](https://github.com/runcat-dev/RunCat365) · [RunCat Developers](https://runcat-dev.github.io)
 
 [English](./) · **日本語**
 
