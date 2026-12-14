@@ -65,6 +65,16 @@ To suggest a new feature:
 
 ---
 
+### Security Vulnerabilities
+
+Do not report security vulnerabilities through public Issues, Discussions, or pull requests.
+
+1. Review the [Security Policy](https://github.com/runcat-dev/RunCat365/security/policy).
+2. Submit your report privately in English using the [private vulnerability reporting form](https://github.com/runcat-dev/RunCat365/security/advisories/new).
+3. Include the affected version or commit, Windows build, reproduction steps, and potential impact without attaching secrets or malware.
+
+---
+
 ### Other Issues
 
 > [!IMPORTANT]
