@@ -86,8 +86,8 @@ No. RunCat 365 is the Windows edition, built with Windows Forms and distributed 
 Open an Issue on the [GitHub repository](https://github.com/runcat-dev/RunCat365) following the template. For contributor discussion, the [RunCat Developers community](https://runcat-dev.github.io) is the place to be.
 :::
 
-:::details How do I report a security vulnerability?
-Please do not report security vulnerabilities in public Issues. Review the [Security Policy](https://github.com/runcat-dev/RunCat365/security/policy) and submit your report privately in English through [GitHub Security Advisories](https://github.com/runcat-dev/RunCat365/security/advisories/new).
+:::details Where do I report a security vulnerability?
+Please do not post security vulnerabilities in public Issues. Instead, report them privately by following the instructions in the [Security Policy](https://github.com/runcat-dev/RunCat365/security/policy).
 :::
 
 :::footer
