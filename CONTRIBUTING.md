@@ -14,7 +14,7 @@ This document describes the rules, steps, and expectations for contributing to t
 - **Only contributions in English are accepted.** Any contribution in another language may be closed.
 - **This project is Windows-only.** Issues or requests related to Linux, macOS, or other platforms will not be accepted.
 - Always use the provided **Issue** and **Pull Request** templates. Submissions that do not follow the templates may be closed.
-- **Do not report security vulnerabilities publicly.** Submit them privately via [GitHub Security Advisories](https://github.com/runcat-dev/RunCat365/security/advisories/new).
+- **Do not report security vulnerabilities publicly.** Instead, report them privately by following the instructions in the [Security Policy](https://github.com/runcat-dev/RunCat365/security/policy).
 - Be respectful, constructive, and professional in all interactions.
 
 ---
@@ -63,16 +63,6 @@ To suggest a new feature:
 3. Click `New issue` and select the `Feature Request` template.
 4. Fill out the template as clearly and completely as possible.
 5. Submit the issue and remain available for follow-up questions.
-
----
-
-### Security Vulnerabilities
-
-Do not report security vulnerabilities through public Issues, Discussions, or pull requests.
-
-1. Review the [Security Policy](https://github.com/runcat-dev/RunCat365/security/policy).
-2. Submit your report privately in English using the [private vulnerability reporting form](https://github.com/runcat-dev/RunCat365/security/advisories/new).
-3. Include the affected version or commit, Windows build, reproduction steps, and potential impact without attaching secrets or malware.
 
 ---
 
