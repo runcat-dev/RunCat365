@@ -14,6 +14,7 @@ This document describes the rules, steps, and expectations for contributing to t
 - **Only contributions in English are accepted.** Any contribution in another language may be closed.
 - **This project is Windows-only.** Issues or requests related to Linux, macOS, or other platforms will not be accepted.
 - Always use the provided **Issue** and **Pull Request** templates. Submissions that do not follow the templates may be closed.
+- **Do not report security vulnerabilities publicly.** Instead, report them privately by following the instructions in the [Security Policy](https://github.com/runcat-dev/RunCat365/security/policy).
 - Be respectful, constructive, and professional in all interactions.
 
 ---
