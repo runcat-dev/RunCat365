@@ -11,4 +11,4 @@ contact_links:
 
   - name: "Report a security vulnerability"
     url: "https://github.com/runcat-dev/RunCat365/security/policy"
-    about: "Do not report security vulnerabilities in public issues. Please, follow the instructions in the Security Policy."
+    about: "Do not report security vulnerabilities in public issues. Please follow the instructions in the Security Policy."
