@@ -8,3 +8,7 @@ contact_links:
   - name: "Read the contribution guidelines (CONTRIBUTING.md)"
     url: "https://github.com/runcat-dev/RunCat365/blob/main/CONTRIBUTING.md"
     about: "Check the minimum requirements before submitting."
+
+  - name: "Report a security vulnerability"
+    url: "https://github.com/runcat-dev/RunCat365/security/policy"
+    about: "Do not report security vulnerabilities in public issues. Please follow the instructions in the Security Policy."
