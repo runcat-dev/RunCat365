@@ -66,6 +66,7 @@ namespace RunCat365
         private readonly FormsTimer animateTimer;
         private Runner runner = Runner.Cat;
         private Theme manualTheme = Theme.System;
+        private Theme systemTheme = GetSystemTheme();
         private FPSMaxLimit fpsMaxLimit = FPSMaxLimit.FPS40;
         private SpeedSource speedSource = SpeedSource.CPU;
         private string? customRunnerName;
@@ -82,8 +83,6 @@ namespace RunCat365
             customRunnerName = string.IsNullOrEmpty(UserSettings.Default.CustomRunnerName)
                 ? null
                 : UserSettings.Default.CustomRunnerName;
-
-            SystemEvents.UserPreferenceChanged += new UserPreferenceChangedEventHandler(UserPreferenceChanged);
 
             cpuRepository = new CPURepository();
             gpuRepository = new GPURepository();
@@ -102,7 +101,7 @@ namespace RunCat365
                 () => customRunnerName,
                 name => ApplyCustomRunner(name),
                 deletedName => HandleCustomRunnerDeleted(deletedName),
-                () => GetSystemTheme(),
+                () => systemTheme,
                 () => manualTheme,
                 t => ChangeManualTheme(t),
                 () => speedSource,
@@ -181,10 +180,11 @@ namespace RunCat365
             }
         }
 
-        private void UserPreferenceChanged(object sender, UserPreferenceChangedEventArgs e)
+        private void RefreshSystemTheme()
         {
-            if (e.Category != UserPreferenceCategory.General) return;
-            var systemTheme = GetSystemTheme();
+            var currentSystemTheme = GetSystemTheme();
+            if (currentSystemTheme == systemTheme) return;
+            systemTheme = currentSystemTheme;
             if (contextMenuManager.HasActiveCustomIcons)
             {
                 contextMenuManager.RecolorActiveCustomIcons(systemTheme, manualTheme);
@@ -227,7 +227,7 @@ namespace RunCat365
             customRunnerName = name;
             UserSettings.Default.CustomRunnerName = name;
             UserSettings.Default.Save();
-            contextMenuManager.SetCustomIcons(frames, GetSystemTheme(), manualTheme);
+            contextMenuManager.SetCustomIcons(frames, systemTheme, manualTheme);
             foreach (var frame in frames) frame.Dispose();
         }
 
@@ -236,7 +236,7 @@ namespace RunCat365
             customRunnerName = null;
             UserSettings.Default.CustomRunnerName = string.Empty;
             UserSettings.Default.Save();
-            contextMenuManager.SetIcons(GetSystemTheme(), manualTheme, runner);
+            contextMenuManager.SetIcons(systemTheme, manualTheme, runner);
         }
 
         private void HandleCustomRunnerDeleted(string deletedName)
@@ -328,6 +328,7 @@ namespace RunCat365
             isFetching = true;
             try
             {
+                RefreshSystemTheme();
                 var doHeavySlice = await Task.Run(() =>
                 {
                     cpuRepository.Update();
@@ -362,8 +363,6 @@ namespace RunCat365
         {
             if (disposing)
             {
-                SystemEvents.UserPreferenceChanged -= UserPreferenceChanged;
-
                 animateTimer?.Stop();
                 animateTimer?.Dispose();
                 fetchTimer?.Stop();
