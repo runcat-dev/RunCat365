@@ -29,7 +29,7 @@ The cat speeds up as your CPU gets busier and slows to a stroll when things are 
 
 ### Rich system metrics
 
-CPU, GPU, memory, temperature, storage, and network — keep an eye on everything that matters right from the taskbar.
+CPU, GPU, memory, storage, and network — keep an eye on everything that matters right from the taskbar.
 :::
 
 :::warp comfort
@@ -54,7 +54,6 @@ A glance at the taskbar shows you the metrics you care about:
 - CPU usage
 - GPU usage
 - Memory performance
-- Machine temperature
 - Storage capacity
 - Network speed
 
