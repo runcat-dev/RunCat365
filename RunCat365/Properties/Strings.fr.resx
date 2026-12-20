@@ -153,18 +153,6 @@
   <data name="Theme_Dark" xml:space="preserve">
     <value>Sombre</value>
   </data>
-  <data name="Menu_TemperatureUnit" xml:space="preserve">
-    <value>Unité de température</value>
-  </data>
-  <data name="TemperatureUnit_System" xml:space="preserve">
-    <value>Système</value>
-  </data>
-  <data name="TemperatureUnit_Celsius" xml:space="preserve">
-    <value>Celsius</value>
-  </data>
-  <data name="TemperatureUnit_Fahrenheit" xml:space="preserve">
-    <value>Fahrenheit</value>
-  </data>
   <data name="Runner_Cat" xml:space="preserve">
     <value>Chat</value>
   </data>
@@ -245,15 +233,6 @@
   </data>
   <data name="Game_NewRecord" xml:space="preserve">
     <value>Nouveau record</value>
-  </data>
-  <data name="SystemInfo_Temperature" xml:space="preserve">
-    <value>Température</value>
-  </data>
-  <data name="SystemInfo_TemperatureCelsiusFormat" xml:space="preserve">
-    <value>{0:f1}°C</value>
-  </data>
-  <data name="SystemInfo_TemperatureFahrenheitFormat" xml:space="preserve">
-    <value>{0:f1}°F</value>
   </data>
   <data name="Menu_CustomRunners" xml:space="preserve">
     <value>Runners personnalisés...</value>

@@ -153,18 +153,6 @@
   <data name="Theme_Dark" xml:space="preserve">
     <value>深色</value>
   </data>
-  <data name="Menu_TemperatureUnit" xml:space="preserve">
-    <value>溫度單位</value>
-  </data>
-  <data name="TemperatureUnit_System" xml:space="preserve">
-    <value>系統</value>
-  </data>
-  <data name="TemperatureUnit_Celsius" xml:space="preserve">
-    <value>攝氏</value>
-  </data>
-  <data name="TemperatureUnit_Fahrenheit" xml:space="preserve">
-    <value>華氏</value>
-  </data>
   <data name="Runner_Cat" xml:space="preserve">
     <value>貓咪</value>
   </data>
@@ -245,15 +233,6 @@
   </data>
   <data name="Game_NewRecord" xml:space="preserve">
     <value>新紀錄</value>
-  </data>
-  <data name="SystemInfo_Temperature" xml:space="preserve">
-    <value>溫度</value>
-  </data>
-  <data name="SystemInfo_TemperatureCelsiusFormat" xml:space="preserve">
-    <value>{0:f1}°C</value>
-  </data>
-  <data name="SystemInfo_TemperatureFahrenheitFormat" xml:space="preserve">
-    <value>{0:f1}°F</value>
   </data>
   <data name="Menu_CustomRunners" xml:space="preserve">
     <value>自訂跑步者...</value>

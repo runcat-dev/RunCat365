@@ -57,7 +57,6 @@ namespace RunCat365
         private readonly CPURepository cpuRepository;
         private readonly GPURepository gpuRepository;
         private readonly MemoryRepository memoryRepository;
-        private readonly TemperatureRepository temperatureRepository;
         private readonly StorageRepository storageRepository;
         private readonly NetworkRepository networkRepository;
         private readonly CustomRunnerRepository customRunnerRepository;
@@ -67,7 +66,6 @@ namespace RunCat365
         private readonly FormsTimer animateTimer;
         private Runner runner = Runner.Cat;
         private Theme manualTheme = Theme.System;
-        private TemperatureUnit temperatureUnit = TemperatureUnit.System;
         private FPSMaxLimit fpsMaxLimit = FPSMaxLimit.FPS40;
         private SpeedSource speedSource = SpeedSource.CPU;
         private string? customRunnerName;
@@ -79,7 +77,6 @@ namespace RunCat365
             UserSettings.Default.Reload();
             _ = Enum.TryParse(UserSettings.Default.Runner, out runner);
             _ = Enum.TryParse(UserSettings.Default.Theme, out manualTheme);
-            _ = Enum.TryParse(UserSettings.Default.TemperatureUnit, out temperatureUnit);
             _ = Enum.TryParse(UserSettings.Default.FPSMaxLimit, out fpsMaxLimit);
             _ = Enum.TryParse(UserSettings.Default.SpeedSource, out speedSource);
             customRunnerName = string.IsNullOrEmpty(UserSettings.Default.CustomRunnerName)
@@ -91,7 +88,6 @@ namespace RunCat365
             cpuRepository = new CPURepository();
             gpuRepository = new GPURepository();
             memoryRepository = new MemoryRepository();
-            temperatureRepository = new TemperatureRepository();
             storageRepository = new StorageRepository();
             networkRepository = new NetworkRepository();
             customRunnerRepository = new CustomRunnerRepository();
@@ -114,8 +110,6 @@ namespace RunCat365
                 s => IsSpeedSourceAvailable(s),
                 () => fpsMaxLimit,
                 f => ChangeFPSMaxLimit(f),
-                () => temperatureUnit,
-                u => ChangeTemperatureUnit(u),
                 () => launchAtStartupManager.GetStartup(),
                 s => launchAtStartupManager.ToggleStartup(s),
                 () => OpenProjectPage(),
@@ -258,13 +252,6 @@ namespace RunCat365
             UserSettings.Default.Save();
         }
 
-        private void ChangeTemperatureUnit(TemperatureUnit u)
-        {
-            temperatureUnit = u;
-            UserSettings.Default.TemperatureUnit = temperatureUnit.ToString();
-            UserSettings.Default.Save();
-        }
-
         private void ChangeSpeedSource(SpeedSource s)
         {
             speedSource = s;
@@ -284,18 +271,15 @@ namespace RunCat365
             contextMenuManager.AdvanceFrame();
         }
 
-        private string GetInfoDescription(CPUInfo cpuInfo, GPUInfo? gpuInfo, MemoryInfo memoryInfo, TemperatureInfo? temperatureInfo)
+        private string GetInfoDescription(CPUInfo cpuInfo, GPUInfo? gpuInfo, MemoryInfo memoryInfo)
         {
-            var baseDescription = speedSource switch
+            return speedSource switch
             {
                 SpeedSource.CPU => cpuInfo.GetDescription(),
                 SpeedSource.GPU => gpuInfo?.GetDescription() ?? "",
                 SpeedSource.Memory => memoryInfo.GetDescription(),
                 _ => "",
             };
-
-            var temperatureDescription = temperatureInfo?.GetDescription(temperatureUnit) ?? "";
-            return string.IsNullOrEmpty(temperatureDescription) ? baseDescription : $"{baseDescription}\n{temperatureDescription}";
         }
 
         private int CalculateInterval(CPUInfo cpuInfo, GPUInfo? gpuInfo, MemoryInfo memoryInfo)
@@ -316,11 +300,10 @@ namespace RunCat365
             var cpuInfo = cpuRepository.Get();
             var gpuInfo = gpuRepository.Get();
             var memoryInfo = memoryRepository.Get();
-            var temperatureInfo = temperatureRepository.Get();
             var storageInfo = storageRepository.Get();
             var networkInfo = networkRepository.Get();
 
-            contextMenuManager.SetNotifyIconText(GetInfoDescription(cpuInfo, gpuInfo, memoryInfo, temperatureInfo));
+            contextMenuManager.SetNotifyIconText(GetInfoDescription(cpuInfo, gpuInfo, memoryInfo));
 
             var systemInfoValues = new List<string>();
             systemInfoValues.AddRange(cpuInfo.GenerateIndicator());
@@ -329,10 +312,6 @@ namespace RunCat365
                 systemInfoValues.AddRange(gpuInfo.Value.GenerateIndicator());
             }
             systemInfoValues.AddRange(memoryInfo.GenerateIndicator());
-            if (temperatureInfo.HasValue)
-            {
-                systemInfoValues.AddRange(temperatureInfo.Value.GenerateIndicator(temperatureUnit));
-            }
             systemInfoValues.AddRange(storageInfo.GenerateIndicator());
             if (networkInfo.HasValue)
             {
@@ -356,7 +335,6 @@ namespace RunCat365
                     fetchCounter += 1;
                     if (fetchCounter < FETCH_COUNTER_SIZE) return false;
                     fetchCounter = 0;
-                    temperatureRepository.Update();
                     memoryRepository.Update();
                     storageRepository.Update();
                     networkRepository.Update();
@@ -393,7 +371,6 @@ namespace RunCat365
 
                 cpuRepository?.Close();
                 gpuRepository?.Close();
-                temperatureRepository?.Close();
 
                 contextMenuManager?.HideNotifyIcon();
                 contextMenuManager?.Dispose();

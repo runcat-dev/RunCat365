@@ -396,24 +396,6 @@ namespace RunCat365.Properties {
             }
         }
 
-        internal static string SystemInfo_Temperature {
-            get {
-                return ResourceManager.GetString("SystemInfo_Temperature", resourceCulture);
-            }
-        }
-
-        internal static string SystemInfo_TemperatureCelsiusFormat {
-            get {
-                return ResourceManager.GetString("SystemInfo_TemperatureCelsiusFormat", resourceCulture);
-            }
-        }
-
-        internal static string SystemInfo_TemperatureFahrenheitFormat {
-            get {
-                return ResourceManager.GetString("SystemInfo_TemperatureFahrenheitFormat", resourceCulture);
-            }
-        }
-
         internal static string Menu_CustomRunners {
             get {
                 return ResourceManager.GetString("Menu_CustomRunners", resourceCulture);
@@ -501,30 +483,6 @@ namespace RunCat365.Properties {
         internal static string CustomRunner_PreviewSpeed {
             get {
                 return ResourceManager.GetString("CustomRunner_PreviewSpeed", resourceCulture);
-            }
-        }
-
-        internal static string Menu_TemperatureUnit {
-            get {
-                return ResourceManager.GetString("Menu_TemperatureUnit", resourceCulture);
-            }
-        }
-
-        internal static string TemperatureUnit_System {
-            get {
-                return ResourceManager.GetString("TemperatureUnit_System", resourceCulture);
-            }
-        }
-
-        internal static string TemperatureUnit_Celsius {
-            get {
-                return ResourceManager.GetString("TemperatureUnit_Celsius", resourceCulture);
-            }
-        }
-
-        internal static string TemperatureUnit_Fahrenheit {
-            get {
-                return ResourceManager.GetString("TemperatureUnit_Fahrenheit", resourceCulture);
             }
         }
     }
